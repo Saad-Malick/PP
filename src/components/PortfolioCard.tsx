@@ -1,8 +1,8 @@
 'use client';
 
-import React from 'react';
+import React, { useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { PenTool, Target, LayoutGrid, ArrowRight } from 'lucide-react';
 import { Portfolio } from '@/data/types';
 import { AnimatedCounter } from '@/components/AnimatedCounter';
@@ -13,16 +13,34 @@ interface PortfolioCardProps {
 }
 
 export function PortfolioCard({ portfolio }: PortfolioCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const rotateX = useSpring(y, { stiffness: 200, damping: 20 });
+  const rotateY = useSpring(x, { stiffness: 200, damping: 20 });
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const posX = (e.clientX - centerX) / rect.width;
+    const posY = (e.clientY - centerY) / rect.height;
+    x.set(posX * 8);
+    y.set(-posY * 8);
+  };
+
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
+
   const getIcon = (iconName: string, color: string) => {
     switch (iconName.toLowerCase()) {
-      case 'pen-tool':
-        return <PenTool size={32} style={{ color }} />;
-      case 'target':
-        return <Target size={32} style={{ color }} />;
-      case 'layout-grid':
-        return <LayoutGrid size={32} style={{ color }} />;
-      default:
-        return null;
+      case 'pen-tool': return <PenTool size={28} style={{ color }} />;
+      case 'target': return <Target size={28} style={{ color }} />;
+      case 'layout-grid': return <LayoutGrid size={28} style={{ color }} />;
+      default: return null;
     }
   };
 
@@ -31,22 +49,32 @@ export function PortfolioCard({ portfolio }: PortfolioCardProps) {
   return (
     <Link href={`/portfolio/${portfolio.slug}/`} className={styles.cardLink}>
       <motion.div
+        ref={cardRef}
         className={styles.card}
         style={{
-          // We set CSS custom properties locally so hover styles in the module can read them
-          // @ts-ignore
+          rotateX,
+          rotateY,
+          transformPerspective: 800,
           '--card-accent': portfolio.accentColor,
-          '--card-accent-glow': `${portfolio.accentColor}26`, // 15% opacity hex
-        }}
-        whileHover={{ y: -6 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
+          '--card-accent-glow': `${portfolio.accentColor}15`,
+        } as React.CSSProperties}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-50px' }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
+        <div className={styles.gradientOverlay} />
+
         <div className={styles.top}>
           <div className={styles.iconContainer}>
             {getIcon(portfolio.icon, portfolio.accentColor)}
           </div>
-          <h3 className={styles.title}>{portfolio.title}</h3>
-          <p className={styles.tagline}>{portfolio.tagline}</p>
+          <div>
+            <h3 className={styles.title}>{portfolio.title}</h3>
+            <p className={styles.tagline}>{portfolio.tagline}</p>
+          </div>
         </div>
 
         <div className={styles.body}>
@@ -62,9 +90,11 @@ export function PortfolioCard({ portfolio }: PortfolioCardProps) {
           )}
         </div>
 
-        <div className={styles.footer} style={{ color: portfolio.accentColor }}>
-          <span className={styles.exploreText}>Explore Portfolio</span>
-          <ArrowRight size={16} className={styles.arrow} />
+        <div className={styles.footer}>
+          <span className={styles.exploreText} style={{ color: portfolio.accentColor }}>
+            Explore Portfolio
+          </span>
+          <ArrowRight size={14} className={styles.arrow} style={{ color: portfolio.accentColor }} />
         </div>
       </motion.div>
     </Link>

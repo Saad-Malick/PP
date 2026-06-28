@@ -8,39 +8,41 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 2rem;
+  gap: 1.5rem;
   margin-top: 3rem;
 }
 
 .card {
+  position: relative;
   background: var(--bg-card);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 2.5rem 2rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
-  position: relative;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-}
-
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle at 10% 20%, var(--card-accent-bg) 0%, transparent 80%);
-  pointer-events: none;
-  z-index: 1;
+  transition: border-color 0.3s ease, transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
 }
 
 .card:hover {
   border-color: var(--card-accent);
   transform: translateY(-4px);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25), 0 0 20px var(--card-accent-glow);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2), 0 0 20px var(--card-accent-edge);
+}
+
+.cardEdge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  border-radius: 0 2px 2px 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.card:hover .cardEdge {
+  opacity: 0.6;
 }
 
 @media (max-width: 992px) {

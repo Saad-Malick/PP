@@ -6,15 +6,25 @@
   height: var(--nav-h);
   z-index: 1000;
   border-bottom: 1px solid transparent;
-  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
-  background-color: rgba(6, 6, 8, 0.3);
+  transition: background 0.4s ease, border-color 0.4s ease;
+  background: transparent;
 }
 
 .scrolled {
-  background-color: rgba(6, 6, 8, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(6, 6, 8, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border);
+}
+
+.progressBar {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent), #a78bfa, #34d399);
+  transform-origin: left;
+  opacity: 0.6;
 }
 
 .container {
@@ -28,13 +38,17 @@
 }
 
 .brand {
+  display: flex;
+  align-items: baseline;
+  text-decoration: none;
+}
+
+.brandText {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--text);
-  display: flex;
-  align-items: baseline;
 }
 
 .dot {
@@ -51,19 +65,51 @@
 }
 
 .link {
+  position: relative;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-muted);
+  text-decoration: none;
   transition: color 0.3s ease;
+  padding: 0.25rem 0;
 }
 
 .link:hover {
-  color: var(--text);
+  color: var(--text-secondary);
 }
 
 .active {
-  color: var(--accent);
+  color: var(--text);
+}
+
+.indicator {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 1.25rem;
+  background: var(--text);
+  color: var(--bg-1);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+}
+
+.cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.08);
 }
 
 .mobileToggle {
@@ -72,6 +118,7 @@
   border: none;
   color: var(--text);
   cursor: pointer;
+  padding: 0.5rem;
 }
 
 .drawer {
@@ -79,14 +126,14 @@
   top: var(--nav-h);
   left: 0;
   right: 0;
-  background-color: rgba(12, 12, 16, 0.98);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(8, 8, 12, 0.98);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
   padding: 2rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1.25rem;
   z-index: 999;
 }
 
@@ -95,13 +142,34 @@
   font-size: 1.25rem;
   font-weight: 500;
   color: var(--text-muted);
-  padding-bottom: 0.5rem;
+  text-decoration: none;
+  padding-bottom: 0.75rem;
   border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  transition: color 0.3s ease;
+}
+
+.drawerLink:hover {
+  color: var(--text);
 }
 
 .drawerActive {
   color: var(--accent);
-  border-bottom-color: var(--accent);
+  border-bottom-color: rgba(167, 139, 250, 0.2);
+}
+
+.drawerCta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.875rem;
+  background: var(--text);
+  color: var(--bg-1);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  margin-top: 0.5rem;
 }
 
 @media (max-width: 768px) {

@@ -8,19 +8,16 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16/9;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   border: 1px solid var(--border);
   overflow: hidden;
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-  background-color: var(--bg-2);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  background-color: var(--bg-3);
 }
 
 .placeholder {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -35,7 +32,6 @@
   width: 60%;
   height: 60%;
   background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-  z-index: 1;
   pointer-events: none;
 }
 
@@ -46,84 +42,63 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.5rem;
   padding: 2rem;
 }
 
 .playButton {
-  width: 80px;
-  height: 80px;
+  width: 72px;
+  height: 72px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border);
   display: flex;
   justify-content: center;
   align-items: center;
-  cursor: pointer;
   position: relative;
-  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .playButton::after {
   content: '';
   position: absolute;
-  top: -5px;
-  left: -5px;
-  right: -5px;
-  bottom: -5px;
+  inset: -6px;
   border-radius: 50%;
   border: 1px solid var(--accent);
-  opacity: 0.3;
-  animation: playPulse 2s infinite ease-out;
+  opacity: 0.2;
+  animation: ringPulse 2.5s infinite ease-out;
 }
 
-@keyframes playPulse {
-  0% {
-    transform: scale(1);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(1.3);
-    opacity: 0;
-  }
-}
-
-.playButton:hover {
-  transform: scale(1.05);
-  border-color: var(--accent);
+@keyframes ringPulse {
+  0% { transform: scale(1); opacity: 0.3; }
+  100% { transform: scale(1.4); opacity: 0; }
 }
 
 .playIcon {
-  color: var(--text);
-  margin-left: 4px;
-  transition: color 0.3s ease;
-}
-
-.playButton:hover .playIcon {
-  color: var(--accent);
+  color: var(--text-muted);
 }
 
 .placeholderTitle {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-size: clamp(1.15rem, 3vw, 1.5rem);
   font-weight: 600;
   color: var(--text);
+  margin-bottom: 0.5rem;
 }
 
 .placeholderText {
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   color: var(--text-muted);
-  max-width: 420px;
+  max-width: 400px;
   line-height: 1.6;
 }
 
 .code {
   font-family: var(--font-mono);
-  background-color: rgba(255, 255, 255, 0.05);
-  padding: 0.15rem 0.4rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.1rem 0.35rem;
   border-radius: 4px;
-  color: var(--text);
-  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
 }
 
 .videoWrapper {
@@ -146,12 +121,12 @@
 }
 
 .controlButton {
-  background-color: rgba(6, 6, 8, 0.6);
+  background: rgba(6, 6, 8, 0.6);
   backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   color: var(--text);
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: flex;
   justify-content: center;

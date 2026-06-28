@@ -18,23 +18,23 @@ export function StatsSection({ stats, accentColor, sectionTitle = 'Numbers that 
       <div className="container">
         <ScrollReveal>
           <span className="section-tag" style={{ color: accentColor }}>
-            // IMPACT
+            {'// IMPACT'}
           </span>
           <h2 className="section-header">{sectionTitle}</h2>
         </ScrollReveal>
 
         <div className={styles.grid}>
           {stats.map((stat, idx) => (
-            <ScrollReveal key={stat.id} delay={idx * 0.1}>
+            <ScrollReveal key={stat.id} delay={idx * 0.08}>
               <div
                 className={styles.card}
                 style={{
-                  // @ts-ignore
                   '--card-accent': accentColor,
-                  '--card-accent-bg': `${accentColor}0a`, // 4% opacity hex
-                  '--card-accent-glow': `${accentColor}18`, // 9% opacity hex
-                }}
+                  '--card-accent-bg': `${accentColor}08`,
+                  '--card-accent-edge': `${accentColor}15`,
+                } as React.CSSProperties}
               >
+                <div className={styles.cardEdge} style={{ background: accentColor }} />
                 <AnimatedCounter value={stat.value} label={stat.label} accentColor={accentColor} />
               </div>
             </ScrollReveal>

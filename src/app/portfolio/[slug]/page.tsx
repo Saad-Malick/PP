@@ -20,11 +20,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const portfolio = portfolios.find((p) => p.slug === slug);
-  
+
   if (!portfolio) {
-    return {
-      title: 'Portfolio Not Found',
-    };
+    return { title: 'Portfolio Not Found' };
   }
 
   return {
@@ -45,43 +43,35 @@ export default async function PortfolioPage({ params }: PageProps) {
 
   return (
     <div className={styles.page}>
-      {/* Portfolio Hero */}
       <section
         className={styles.hero}
         style={{
-          // @ts-ignore
           '--hero-accent': portfolio.accentColor,
-          '--hero-accent-bg': `${portfolio.accentColor}0a`,
-        }}
+          '--hero-accent-bg': `${portfolio.accentColor}08`,
+        } as React.CSSProperties}
       >
         <div className="container">
           <Link href="/" className={styles.backLink}>
-            <ArrowLeft size={16} />
+            <ArrowLeft size={15} />
             Back to Home
           </Link>
 
-          <div className={styles.heroContent}>
-            <ScrollReveal>
-              <h1 className={styles.title}>{portfolio.title}</h1>
-              <p className={styles.tagline} style={{ color: portfolio.accentColor }}>
-                {portfolio.tagline}
-              </p>
-              <p className={styles.description}>{portfolio.description}</p>
-            </ScrollReveal>
-          </div>
+          <ScrollReveal>
+            <h1 className={styles.title}>{portfolio.title}</h1>
+            <p className={styles.tagline} style={{ color: portfolio.accentColor }}>
+              {portfolio.tagline}
+            </p>
+            <p className={styles.description}>{portfolio.description}</p>
+          </ScrollReveal>
         </div>
       </section>
 
-      {/* Timeline Section */}
       <ExperienceTimeline experiences={portfolio.experiences} accentColor={portfolio.accentColor} />
 
-      {/* Stats Section */}
-      <StatsSection stats={portfolio.stats} accentColor={portfolio.accentColor} />
+      <StatsSection stats={portfolio.stats} accentColor={portfolio.accentColor} sectionTitle="By the Numbers" />
 
-      {/* Work Showcase Section */}
-      <WorkShowcase projects={projectMappers(portfolio.projects)} accentColor={portfolio.accentColor} />
+      <WorkShowcase projects={portfolio.projects} accentColor={portfolio.accentColor} />
 
-      {/* Explore More Portfolios */}
       <section className={styles.exploreMore}>
         <div className="container">
           <ScrollReveal>
@@ -95,10 +85,9 @@ export default async function PortfolioPage({ params }: PageProps) {
                   href={`/portfolio/${other.slug}/`}
                   className={styles.otherCard}
                   style={{
-                    // @ts-ignore
                     '--card-accent': other.accentColor,
-                    '--card-accent-glow': `${other.accentColor}18`,
-                  }}
+                    '--card-accent-glow': `${other.accentColor}12`,
+                  } as React.CSSProperties}
                 >
                   <h3 className={styles.otherTitle}>{other.title}</h3>
                   <p className={styles.otherTagline}>{other.tagline}</p>
@@ -113,16 +102,4 @@ export default async function PortfolioPage({ params }: PageProps) {
       </section>
     </div>
   );
-}
-
-// Clean up compiler warnings about optional link fields in raw data vs strictly typed components
-function projectMappers(projects: any[]) {
-  return projects.map((p) => ({
-    id: p.id,
-    title: p.title,
-    category: p.category,
-    description: p.description,
-    impact: p.impact,
-    link: p.link,
-  }));
 }

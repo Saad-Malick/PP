@@ -1,20 +1,22 @@
+'use client';
+
 import React from 'react';
 import { personalInfo } from '@/data/personal';
-import { Instagram, Linkedin, Mail } from 'lucide-react';
+import { Instagram, Linkedin, Mail, ArrowUp } from 'lucide-react';
 import styles from './Footer.module.css';
 
 export function Footer() {
   const getIcon = (iconName: string) => {
     switch (iconName.toLowerCase()) {
-      case 'instagram':
-        return <Instagram size={20} />;
-      case 'linkedin':
-        return <Linkedin size={20} />;
-      case 'mail':
-        return <Mail size={20} />;
-      default:
-        return null;
+      case 'instagram': return <Instagram size={18} />;
+      case 'linkedin': return <Linkedin size={18} />;
+      case 'mail': return <Mail size={18} />;
+      default: return null;
     }
+  };
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
@@ -28,10 +30,6 @@ export function Footer() {
             <p className={styles.tagline}>
               Writing copy that makes people stop scrolling & start feeling.
             </p>
-          </div>
-
-          <div className={styles.linksCol}>
-            <h4 className={styles.heading}>Connect</h4>
             <div className={styles.socials}>
               {personalInfo.socials.map((social) => (
                 <a
@@ -43,7 +41,7 @@ export function Footer() {
                   aria-label={social.platform}
                 >
                   {getIcon(social.icon)}
-                  <span className={styles.platformName}>{social.platform}</span>
+                  <span>{social.platform}</span>
                 </a>
               ))}
             </div>
@@ -51,21 +49,33 @@ export function Footer() {
 
           <div className={styles.ctaCol}>
             <h4 className={styles.heading}>Work Together</h4>
-            <p className={styles.ctaText}>Let&apos;s talk about your next project or campaign.</p>
+            <p className={styles.ctaText}>
+              Let&apos;s talk about your next project or campaign.
+            </p>
             <a
               href={personalInfo.calendlyUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-primary"
             >
-              Book a Discovery Call &rarr;
+              Book a Discovery Call
             </a>
+          </div>
+
+          <div className={styles.scrollCol}>
+            <button
+              onClick={scrollToTop}
+              className={styles.scrollTop}
+              aria-label="Scroll to top"
+            >
+              <ArrowUp size={20} />
+            </button>
           </div>
         </div>
 
         <div className={styles.bottom}>
           <p className={styles.copyright}>
-            &copy; {new Date().getFullYear()} Saad. All rights reserved.
+            &copy; {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
           </p>
         </div>
       </div>
